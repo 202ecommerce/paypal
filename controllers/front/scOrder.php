@@ -65,6 +65,15 @@ class PaypalScOrderModuleFrontController extends PaypalAbstarctModuleFrontContro
             $this->redirectUrl = $this->context->link->getPageLink('order', null, null, ['step' => 2]);
             $this->method->setPaymentId($this->paymentData->orderID);
             $info = $this->method->getInfo();
+            if (!$this->hasUsableCountryCode($info)) {
+                if (isset($this->context->logger) && method_exists($this->context->logger, 'getLogger')) {
+                    $this->context->logger->getLogger('paypal')->warning($this->module->l('scOrder: PayPal returned no usable delivery country for this payment; the customer was returned to the checkout page to complete the address.', $this->fileName));
+                }
+                $this->_errors[] = $this->module->l('We could not read a valid delivery country from PayPal. Please complete your delivery address below to continue.', $this->fileName);
+                $this->redirectUrl = $this->context->link->getPageLink('order', null, null, ['step' => 2]);
+
+                return;
+            }
             $this->prepareOrder($info);
 
             if (!empty($this->_errors)) {
@@ -82,6 +91,37 @@ class PaypalScOrderModuleFrontController extends PaypalAbstarctModuleFrontContro
         if (!empty($this->_errors)) {
             $this->redirectUrl = Context::getContext()->link->getModuleLink($this->name, 'error', $this->_errors);
         }
+    }
+
+    /**
+     * PayPal omits the address (and therefore its country) for digital-only
+     * transactions, and may return a malformed country code. Treating such a
+     * response as "PayPal gave no usable address" keeps the customer on the
+     * checkout flow instead of throwing from address handling
+     * (Country::getByIso() / PayPal::getIdStateByPaypalCode()).
+     *
+     * @param object $info ResponseOrderGet
+     *
+     * @return bool
+     */
+    protected function hasUsableCountryCode($info)
+    {
+        $address = null;
+        try {
+            $address = $info->getAddress();
+        } catch (Throwable $e) {
+            return false;
+        }
+
+        if ($address === null || !method_exists($address, 'getCountryCode')) {
+            return false;
+        }
+
+        $iso = (string) $address->getCountryCode();
+
+        return trim($iso) !== ''
+            && (bool) Validate::isLanguageIsoCode($iso)
+            && (bool) Country::getByIso($iso);
     }
 
     /**
