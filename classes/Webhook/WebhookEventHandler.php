@@ -232,6 +232,7 @@ class WebhookEventHandler
     protected function getAuthorizationId(WebhookEvent $event)
     {
         try {
+            /* @phpstan-ignore-next-line */
             if (empty($event->getResource()->supplementary_data->related_ids->authorization_id)) {
                 return '';
             }
@@ -251,6 +252,7 @@ class WebhookEventHandler
     protected function getAmount(WebhookEvent $event)
     {
         try {
+            /* @phpstan-ignore-next-line */
             if (empty($event->getResource()->amount->value)) {
                 return 0;
             }
