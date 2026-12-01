@@ -16,7 +16,7 @@ jobs:
 
             # Set php version to avoid error during perform command composer update
             - name: Setup PHP
-              uses: nanasess/setup-php@v4.1.0
+              uses: shivammathur/setup-php@v2
               with:
                 php-version: '7.4'
 
