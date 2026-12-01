@@ -84,11 +84,11 @@ class PaymentRefundAmount
                 continue;
             }
 
-            try {
-                $totalRefunded += $webhookEvent->resource->amount->value;
-            } catch (\Throwable $e) {
-            } catch (\Exception $e) {
+            if (empty($webhookEvent->resource->amount->value)) {
+                continue;
             }
+
+            $totalRefunded += $webhookEvent->resource->amount->value;
         }
 
         return (float) $totalRefunded;
