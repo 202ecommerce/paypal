@@ -27,6 +27,7 @@
  */
 
 use PaypalAddons\classes\AbstractMethodPaypal;
+use PaypalAddons\services\Checker;
 use PaypalAddons\services\PaypalContext;
 
 if (!defined('_PS_VERSION_')) {
@@ -38,6 +39,8 @@ if (!defined('_PS_VERSION_')) {
  */
 class PaypalScInitModuleFrontController extends PaypalAbstarctModuleFrontController
 {
+    const ERROR_PRODUCTS_UNAVAILABLE = 'PRODUCTS_UNAVAILABLE';
+
     /* @var $method AbstractMethodPaypal */
     protected $method;
 
@@ -151,6 +154,17 @@ class PaypalScInitModuleFrontController extends PaypalAbstarctModuleFrontControl
 
             $this->prepareProduct();
         }
+
+        // Same rule as AbstractMethodPaypal::validation(), checked before the customer goes through PayPal checkout
+        if (false == $this->context->cart->nbProducts() || false == (new Checker())->isProductsAvailable($this->context->cart)) {
+            $this->jsonValues = ['success' => false, 'reason' => self::ERROR_PRODUCTS_UNAVAILABLE];
+
+            return;
+        }
+
+        // Cart::isAllProductsInStock() caches products without price details (fullInfos = false),
+        // rebuild the cache so the order body is built from complete product data
+        $this->context->cart->getProducts(true);
 
         if (empty($request->addAddress)) {
             $this->method->setShortCut(true);
