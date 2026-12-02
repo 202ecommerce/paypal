@@ -427,6 +427,7 @@ $_MODULE['<{paypal}prestashop>adminpaypalsetupcontroller_20beb534b185ef0f27602cd
 $_MODULE['<{paypal}prestashop>scorder_8f4603ba5094ec0d3fca1eeda5d0aab8'] = 'Fout bij het aansluiten op ';
 $_MODULE['<{paypal}prestashop>scorder_7ff5bcd1a7dd3e2dc15e69b90babcfde'] = 'De staat is verplicht om de betaling te verwerken. Vul a.u.b. het veld \'Staat\' in.';
 $_MODULE['<{paypal}prestashop>scorder_7afff0211446b3c00496c44b41bd634b'] = 'Land is niet actief';
+$_MODULE['<{paypal}prestashop>scorder_9029a81541d60d4965efb44b0499b1db'] = 'PayPal heeft geen geldig bezorgadres doorgegeven. Vul uw bezorgadres aan om uw bestelling af te ronden.';
 $_MODULE['<{paypal}prestashop>help_4f336480993eaf67f312bfae830b3151'] = 'Wilt u meer soorten betalingen accepteren?';
 $_MODULE['<{paypal}prestashop>accountsettingsblock_06aa6fa8bdc2078e7e1bd903e70c8f6a'] = 'aangesloten';
 $_MODULE['<{paypal}prestashop>logomessage_7e5c120495d17247348b196adf61be8a'] = 'Als u PayPal Checkout redirect gebruikt, kunt u uw winkellogo aanpassen. Het logo kan worden gewijzigd via uw bedrijfsprofiel [a @href1@]-instellingen[/a].';
