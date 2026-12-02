@@ -360,7 +360,7 @@ abstract class AbstractMethodPaypal extends AbstractMethod
                 $response = $this->paypalApiManager->getOrderAuthorizeRequest($this->getPaymentId())->execute();
             }
 
-            if ($response->isSuccess() === false && false === $this instanceof \MethodMB) {
+            if ($response->isSuccess() === false) {
                 $getOrderResponse = $this->paypalApiManager->getOrderGetRequest($this->getPaymentId())->execute();
 
                 if ($getOrderResponse->isSuccess() && $getOrderResponse->getStatus() === 'COMPLETED') {

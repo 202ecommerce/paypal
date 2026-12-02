@@ -85,6 +85,7 @@ class CompletePaymentTest extends AbstractTest
         $response = $this->completePayment($method);
 
         $this->assertFalse($response->isSuccess());
+        $this->assertStringContainsString('Operation timed out', (string) $response->getError()->getMessage());
         $this->assertSame(
             [
                 'GET /v2/checkout/orders/test-payment-id-524',
@@ -106,6 +107,29 @@ class CompletePaymentTest extends AbstractTest
         $response = $this->completePayment($method);
 
         $this->assertFalse($response->isSuccess());
+        $this->assertStringContainsString('Operation timed out', (string) $response->getError()->getMessage());
+    }
+
+    public function testMbCaptureTimeoutWhenOrderIsCompleted()
+    {
+        $method = AbstractMethodPaypal::load('MB');
+        $client = $this->initClient($method)
+            ->addResponse($this->initHttpResponse(200, 'order-get-approved.json'))
+            ->addResponse($this->initTransportErrorResponse())
+            ->addResponse($this->initHttpResponse(200, 'order-get-completed.json'));
+
+        $response = $this->completePayment($method);
+
+        $this->assertTrue($response->isSuccess(), (string) $response->getError()->getMessage());
+        $this->assertSame('test-transaction-id-524', $response->getTransactionId());
+        $this->assertSame(
+            [
+                'GET /v2/checkout/orders/test-payment-id-524',
+                'POST /v2/checkout/orders/test-payment-id-524/capture',
+                'GET /v2/checkout/orders/test-payment-id-524',
+            ],
+            $client->getCalls()
+        );
     }
 
     public function testCapturePayerActionRequired()
