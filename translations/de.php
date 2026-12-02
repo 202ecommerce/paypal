@@ -392,6 +392,7 @@ $_MODULE['<{paypal}prestashop>pppvalidation_2cefaad0cc997fdcba5539e6c30f0fd2'] =
 $_MODULE['<{paypal}prestashop>scorder_7ff5bcd1a7dd3e2dc15e69b90babcfde'] = 'Der Staat ist für die Abwicklung der Zahlung erforderlich. Bitte Staatsfeld ausfüllen.';
 $_MODULE['<{paypal}prestashop>scorder_7afff0211446b3c00496c44b41bd634b'] = 'Land ist nicht aktiv';
 $_MODULE['<{paypal}prestashop>scorder_ea34b5c6cf6511c7c9e23cf7bf5d6792'] = 'Ihre Adresse ist unvollständig, bitte aktualisieren Sie sie.';
+$_MODULE['<{paypal}prestashop>scorder_9029a81541d60d4965efb44b0499b1db'] = 'PayPal hat keine gültige Lieferadresse übermittelt. Bitte vervollständigen Sie Ihre Lieferadresse, um Ihre Bestellung abzuschließen.';
 $_MODULE['<{paypal}prestashop>adminpaypallogscontroller_b2d37ae1cedf42ff874289b721860af2'] = 'Protokolle';
 $_MODULE['<{paypal}prestashop>adminpaypallogscontroller_7e4ed5efc0f056eb2b36609af35177d3'] = 'Sandkasten-Modus';
 $_MODULE['<{paypal}prestashop>adminpaypallogscontroller_b38308023e216ac4faf73789566556c2'] = 'Der Sandbox-Modus ist die Testumgebung, in der Sie keine echten Zahlungen erfassen können.';

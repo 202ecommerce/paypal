@@ -433,6 +433,7 @@ $_MODULE['<{paypal}prestashop>adminpaypalsetupcontroller_20beb534b185ef0f27602cd
 $_MODULE['<{paypal}prestashop>scorder_8f4603ba5094ec0d3fca1eeda5d0aab8'] = 'Błąd podłączenia do ';
 $_MODULE['<{paypal}prestashop>scorder_7ff5bcd1a7dd3e2dc15e69b90babcfde'] = 'Państwo jest zobowiązane do realizacji płatności. Proszę wypełnić pole Stan.';
 $_MODULE['<{paypal}prestashop>scorder_7afff0211446b3c00496c44b41bd634b'] = 'Kraj nie jest aktywny';
+$_MODULE['<{paypal}prestashop>scorder_9029a81541d60d4965efb44b0499b1db'] = 'PayPal nie przekazał prawidłowego adresu dostawy. Uzupełnij adres dostawy, aby sfinalizować zamówienie.';
 $_MODULE['<{paypal}prestashop>help_4f336480993eaf67f312bfae830b3151'] = 'Czy chcesz przyjąć więcej rodzajów płatności?';
 $_MODULE['<{paypal}prestashop>accountsettingsblock_06aa6fa8bdc2078e7e1bd903e70c8f6a'] = 'podłączony';
 $_MODULE['<{paypal}prestashop>logomessage_7e5c120495d17247348b196adf61be8a'] = 'Jeśli używasz przekierowania kasy PayPal, możesz dostosować logo swojego sklepu. Logo można zmienić za pomocą [a @href1@]ustawień[/a] profilu biznesowego.';

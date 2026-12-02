@@ -427,6 +427,7 @@ $_MODULE['<{paypal}prestashop>adminpaypalsetupcontroller_20beb534b185ef0f27602cd
 $_MODULE['<{paypal}prestashop>scorder_8f4603ba5094ec0d3fca1eeda5d0aab8'] = 'Erro de ligação a ';
 $_MODULE['<{paypal}prestashop>scorder_7ff5bcd1a7dd3e2dc15e69b90babcfde'] = 'O Estado é necessário para processar o pagamento. Favor preencher o campo Estado.';
 $_MODULE['<{paypal}prestashop>scorder_7afff0211446b3c00496c44b41bd634b'] = 'O país não está activo';
+$_MODULE['<{paypal}prestashop>scorder_9029a81541d60d4965efb44b0499b1db'] = 'O PayPal não forneceu um endereço de entrega válido. Complete o seu endereço de entrega para finalizar a sua encomenda.';
 $_MODULE['<{paypal}prestashop>help_4f336480993eaf67f312bfae830b3151'] = 'Quer aceitar mais tipos de pagamentos?';
 $_MODULE['<{paypal}prestashop>accountsettingsblock_06aa6fa8bdc2078e7e1bd903e70c8f6a'] = 'ligado';
 $_MODULE['<{paypal}prestashop>logomessage_7e5c120495d17247348b196adf61be8a'] = 'Se estiver a utilizar o redireccionamento PayPal Checkout, pode personalizar o logótipo da sua loja. O logótipo pode ser alterado através das [a @href1@]definições[/a] do seu perfil comercial.';
