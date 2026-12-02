@@ -426,6 +426,7 @@ $_MODULE['<{paypal}prestashop>adminpaypalsetupcontroller_20beb534b185ef0f27602cd
 $_MODULE['<{paypal}prestashop>scorder_8f4603ba5094ec0d3fca1eeda5d0aab8'] = 'Error de conexión a ';
 $_MODULE['<{paypal}prestashop>scorder_7ff5bcd1a7dd3e2dc15e69b90babcfde'] = 'El Estado es necesario para tramitar el pago. Por favor, rellene el campo de estado.';
 $_MODULE['<{paypal}prestashop>scorder_7afff0211446b3c00496c44b41bd634b'] = 'El país no está activo';
+$_MODULE['<{paypal}prestashop>scorder_9029a81541d60d4965efb44b0499b1db'] = 'PayPal no proporcionó una dirección de envío válida. Complete su dirección de envío para finalizar su pedido.';
 $_MODULE['<{paypal}prestashop>help_4f336480993eaf67f312bfae830b3151'] = '¿Quiere aceptar más tipos de pagos?';
 $_MODULE['<{paypal}prestashop>accountsettingsblock_06aa6fa8bdc2078e7e1bd903e70c8f6a'] = 'conectado';
 $_MODULE['<{paypal}prestashop>logomessage_7e5c120495d17247348b196adf61be8a'] = 'Si está utilizando la redirección de Pago de PayPal, puede personalizar el logotipo de su tienda. El logotipo se puede cambiar a través de la [a @href1@]configuración[/a] del perfil de su empresa.';

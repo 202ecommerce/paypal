@@ -429,6 +429,7 @@ $_MODULE['<{paypal}prestashop>adminpaypalsetupcontroller_20beb534b185ef0f27602cd
 $_MODULE['<{paypal}prestashop>scorder_8f4603ba5094ec0d3fca1eeda5d0aab8'] = 'Errore di collegamento a ';
 $_MODULE['<{paypal}prestashop>scorder_7ff5bcd1a7dd3e2dc15e69b90babcfde'] = 'Lo Stato è necessario per l\'elaborazione del pagamento. Si prega di compilare il campo dello stato.';
 $_MODULE['<{paypal}prestashop>scorder_7afff0211446b3c00496c44b41bd634b'] = 'Il paese non è attivo';
+$_MODULE['<{paypal}prestashop>scorder_9029a81541d60d4965efb44b0499b1db'] = 'PayPal non ha fornito un indirizzo di consegna valido. Completa il tuo indirizzo di consegna per finalizzare l\'ordine.';
 $_MODULE['<{paypal}prestashop>help_4f336480993eaf67f312bfae830b3151'] = 'Volete accettare altri tipi di pagamento?';
 $_MODULE['<{paypal}prestashop>accountsettingsblock_06aa6fa8bdc2078e7e1bd903e70c8f6a'] = 'collegato';
 $_MODULE['<{paypal}prestashop>logomessage_7e5c120495d17247348b196adf61be8a'] = 'Se si utilizza il reindirizzamento del Checkout PayPal è possibile personalizzare il logo del negozio. Il logo può essere modificato tramite le [a @href1@]impostazioni[/a] del vostro profilo aziendale.';

@@ -410,6 +410,7 @@ $_MODULE['<{paypal}prestashop>adminpaypalsetupcontroller_20beb534b185ef0f27602cd
 $_MODULE['<{paypal}prestashop>scorder_8f4603ba5094ec0d3fca1eeda5d0aab8'] = 'Error connecting to ';
 $_MODULE['<{paypal}prestashop>scorder_7ff5bcd1a7dd3e2dc15e69b90babcfde'] = 'State is required in order to process payment. Please fill in state field.';
 $_MODULE['<{paypal}prestashop>scorder_7afff0211446b3c00496c44b41bd634b'] = 'Country is not active';
+$_MODULE['<{paypal}prestashop>scorder_9029a81541d60d4965efb44b0499b1db'] = 'PayPal did not provide a valid delivery address. Please complete your delivery address to finish your order.';
 $_MODULE['<{paypal}prestashop>help_4f336480993eaf67f312bfae830b3151'] = 'Do you want to accept more types of payments?';
 $_MODULE['<{paypal}prestashop>accountsettingsblock_06aa6fa8bdc2078e7e1bd903e70c8f6a'] = 'connected';
 $_MODULE['<{paypal}prestashop>logomessage_7e5c120495d17247348b196adf61be8a'] = 'If you are using PayPal Checkout redirect you can customize your shop logo. The logo can be changed via your business profile [a @href1@]settings[/a].';

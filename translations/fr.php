@@ -571,5 +571,6 @@ $_MODULE['<{paypal}prestashop>scorder_43618362aaf5a6ef9ce850dfb3664369'] = 'Des 
 $_MODULE['<{paypal}prestashop>scorder_7ff5bcd1a7dd3e2dc15e69b90babcfde'] = 'L\'État est nécessaire pour traiter le paiement. Veuillez remplir le champ \'État\'.';
 $_MODULE['<{paypal}prestashop>scorder_7afff0211446b3c00496c44b41bd634b'] = 'Le pays n\'est pas actif';
 $_MODULE['<{paypal}prestashop>scorder_ea34b5c6cf6511c7c9e23cf7bf5d6792'] = 'Votre adresse est incomplète, merci de la mettre à jour.';
+$_MODULE['<{paypal}prestashop>scorder_9029a81541d60d4965efb44b0499b1db'] = 'PayPal n\'a pas fourni d\'adresse de livraison valide. Veuillez compléter votre adresse de livraison pour finaliser votre commande.';
 $_MODULE['<{paypal}prestashop>adminpaypalconfigurationcontroller_5a4ee3dd035d8deb0d2ac20207e6fae8'] = 'Une erreur s\'est produite lors de la liaison de votre compte PayPal';
 $_MODULE['<{paypal}prestashop>adminpaypalconfigurationcontroller_46d27bd77ba9412d8515682b635cd01a'] = 'Plus de détails :';
