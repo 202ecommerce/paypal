@@ -125,6 +125,21 @@ class PaypalScOrderModuleFrontController extends PaypalAbstarctModuleFrontContro
             $this->context->cookie->__set('paypal_ecs_email', $info->getClient()->getEmail());
         }
 
+        // In the shortcut flow the address is requested with GET_FROM_FILE, so PayPal may return none
+        // (e.g. a payer without a saved address). The approved payment is kept by the cookie set above,
+        // and the customer completes the address on the checkout page.
+        if ($this->hasUsableCountry($info) === false) {
+            if ($this->context->cart->isVirtualCart() === false) {
+                $this->errors[] = $this->module->l('PayPal did not provide a valid delivery address. Please complete your delivery address to finish your order.', $this->fileName);
+                $this->_errors['logger_msg'] = sprintf(
+                    'No usable shipping address returned by PayPal for order %s',
+                    $this->paymentData->orderID
+                );
+            }
+
+            return;
+        }
+
         $addresses = $this->context->customer->getAddresses($this->context->language->id);
         $address_exist = false;
         $count = 1;
@@ -235,6 +250,22 @@ class PaypalScOrderModuleFrontController extends PaypalAbstarctModuleFrontContro
             $url = Context::getContext()->link->getPageLink('order', null, null, $vars);
             $this->redirectUrl = $url;
         }
+    }
+
+    /**
+     * @param PaypalAddons\classes\API\Response\ResponseOrderGet $info
+     *
+     * @return bool
+     */
+    protected function hasUsableCountry($info)
+    {
+        $isoCode = (string) $info->getAddress()->getCountryCode();
+
+        if (false == Validate::isLanguageIsoCode($isoCode)) {
+            return false;
+        }
+
+        return (bool) Country::getByIso($isoCode);
     }
 
     public function setPaymentData($paymentData)
