@@ -203,6 +203,12 @@ const BNPL = {
       if (data.success) {
         return data.idOrder;
       }
+
+      if (data.reason === 'PRODUCTS_UNAVAILABLE') {
+        // Cart is no longer orderable: reload so the page shows the current stock state
+        window.location.reload();
+        throw new Error('Cart contains unavailable products');
+      }
     });
   },
 
