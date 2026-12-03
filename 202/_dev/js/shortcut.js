@@ -143,6 +143,7 @@ const Shortcut = {
     let input = document.createElement('input');
 
     input.name = "paymentData";
+    input.type = "hidden";
     input.value = JSON.stringify(data);
 
     form.method = "POST";
