@@ -39,7 +39,7 @@ class WebhookHandlerUrl
     public function get()
     {
         /* @phpstan-ignore-next-line */
-        $url = \Context::getContext()->link->getModuleLink('paypal', 'webhookhandler', [], null, (int) \Configuration::get('PS_LANG_DEFAULT'), (int) \Configuration::get('PS_SHOP_DEFAULT'));
+        $url = \Context::getContext()->link->getModuleLink('paypal', 'webhookhandler', [], null, (int) \Configuration::get('PS_LANG_DEFAULT'), $this->getWebhookShopId());
         $url = str_replace('http://', 'https://', $url);
 
         return $url;
@@ -48,9 +48,43 @@ class WebhookHandlerUrl
     public function getCheckAvailabilityUrl()
     {
         /* @phpstan-ignore-next-line */
-        $url = \Context::getContext()->link->getModuleLink('paypal', 'webhookhandler', ['checkAvailability' => InternalCheckToken::get(InternalCheckToken::SCOPE_WEBHOOK_AVAILABILITY)], null, (int) \Configuration::get('PS_LANG_DEFAULT'), (int) \Configuration::get('PS_SHOP_DEFAULT'));
+        $url = \Context::getContext()->link->getModuleLink('paypal', 'webhookhandler', ['checkAvailability' => InternalCheckToken::get(InternalCheckToken::SCOPE_WEBHOOK_AVAILABILITY)], null, (int) \Configuration::get('PS_LANG_DEFAULT'), $this->getWebhookShopId());
         $url = str_replace('http://', 'https://', $url);
 
         return $url;
+    }
+
+    /**
+     * The webhook handler switches to the shop of the order itself,
+     * so any shop where the module is enabled can receive the events.
+     * The default shop is kept when possible so that the webhook URL does not change.
+     *
+     * @return int
+     */
+    protected function getWebhookShopId()
+    {
+        $idShopDefault = (int) \Configuration::get('PS_SHOP_DEFAULT');
+
+        if (\Shop::isFeatureActive() === false) {
+            return $idShopDefault;
+        }
+
+        $idModule = (int) \Module::getModuleIdByName('paypal');
+
+        if ($idModule <= 0) {
+            return $idShopDefault;
+        }
+
+        $query = (new \DbQuery())
+            ->select('ms.id_shop')
+            ->from('module_shop', 'ms')
+            ->innerJoin('shop', 's', 's.id_shop = ms.id_shop')
+            ->where('ms.id_module = ' . $idModule)
+            ->where('s.active = 1')
+            ->where('s.deleted = 0')
+            ->orderBy('ms.id_shop = ' . $idShopDefault . ' DESC, ms.id_shop ASC');
+        $idShop = (int) \Db::getInstance()->getValue($query);
+
+        return $idShop > 0 ? $idShop : $idShopDefault;
     }
 }
