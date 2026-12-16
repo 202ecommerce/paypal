@@ -38,20 +38,36 @@ class WebhookHandlerUrl
 {
     public function get()
     {
-        /* @phpstan-ignore-next-line */
-        $url = \Context::getContext()->link->getModuleLink('paypal', 'webhookhandler', [], null, (int) \Configuration::get('PS_LANG_DEFAULT'), $this->getWebhookShopId());
-        $url = str_replace('http://', 'https://', $url);
-
-        return $url;
+        return $this->build();
     }
 
     public function getCheckAvailabilityUrl()
     {
-        /* @phpstan-ignore-next-line */
-        $url = \Context::getContext()->link->getModuleLink('paypal', 'webhookhandler', ['checkAvailability' => InternalCheckToken::get(InternalCheckToken::SCOPE_WEBHOOK_AVAILABILITY)], null, (int) \Configuration::get('PS_LANG_DEFAULT'), $this->getWebhookShopId());
-        $url = str_replace('http://', 'https://', $url);
+        return $this->build(['checkAvailability' => InternalCheckToken::get(InternalCheckToken::SCOPE_WEBHOOK_AVAILABILITY)]);
+    }
 
-        return $url;
+    /**
+     * Builds a URL without friendly URL and language parts: it keeps working
+     * when friendly URLs are disabled or languages are deactivated after the webhook was registered
+     * (a friendly URL is then served by the home page with a 200, or a language prefix ends in a 404).
+     *
+     * @param array $params
+     *
+     * @return string
+     */
+    protected function build($params = [])
+    {
+        $query = array_merge(
+            [
+                'fc' => 'module',
+                'module' => 'paypal',
+                'controller' => 'webhookhandler',
+            ],
+            $params
+        );
+        $url = \Context::getContext()->link->getBaseLink($this->getWebhookShopId(), true) . 'index.php?' . http_build_query($query, '', '&');
+
+        return str_replace('http://', 'https://', $url);
     }
 
     /**
