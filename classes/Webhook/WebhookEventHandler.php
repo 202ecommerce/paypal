@@ -179,6 +179,16 @@ class WebhookEventHandler
         }
     }
 
+    /**
+     * @param WebhookEvent $event
+     *
+     * @return \PaypalOrder|false
+     */
+    public function findPaypalOrder(WebhookEvent $event)
+    {
+        return $this->initPaypalOrder($event);
+    }
+
     protected function initPaypalOrder(WebhookEvent $event)
     {
         /* @phpstan-ignore-next-line */

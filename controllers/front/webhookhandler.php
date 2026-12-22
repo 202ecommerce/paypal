@@ -50,6 +50,10 @@ class PaypalWebhookhandlerModuleFrontController extends PaypalAbstarctModuleFron
     protected $webhookEventHandler;
 
     protected $method;
+
+    /** @var PaypalOrder|null */
+    protected $paypalOrder;
+
     /** @var PayPal */
     public $module;
 
@@ -71,14 +75,36 @@ class PaypalWebhookhandlerModuleFrontController extends PaypalAbstarctModuleFron
             exit;
         }
 
-        if (false == ($this->module->getWebhookOption()->isEnable() && $this->module->getWebhookOption()->isAvailable())) {
-            header($_SERVER['SERVER_PROTOCOL'] . ' 405 Method Not Allowed', true, 405);
-
-            return;
-        }
-
         try {
+            // The event can only be processed for an order created by the module:
+            // without it neither the shop nor the PayPal credentials to verify the event are known.
+            // A non-2xx response makes PayPal retry, e.g. when the event arrives before the order is created.
+            if (false === Validate::isLoadedObject($this->getPaypalOrder())) {
+                ProcessLoggerHandler::openLogger();
+                ProcessLoggerHandler::logError(
+                    Tools::substr('PayPal order not found for webhook event. Data: ' . $this->getRequest(), 0, 999),
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    (bool) Configuration::get('PAYPAL_SANDBOX'),
+                    null
+                );
+                ProcessLoggerHandler::closeLogger();
+                header($_SERVER['SERVER_PROTOCOL'] . ' 422 Unprocessable Content', true, 422);
+
+                return;
+            }
+
             $this->setShopContext();
+
+            if (false == ($this->module->getWebhookOption()->isEnable() && $this->module->getWebhookOption()->isAvailable())) {
+                header($_SERVER['SERVER_PROTOCOL'] . ' 405 Method Not Allowed', true, 405);
+
+                return;
+            }
+
             if ($this->requestIsValid()) {
                 $webhookEvent = new WebhookEvent();
                 $webhookEvent->fromArray($this->getRequestData());
@@ -89,7 +115,7 @@ class PaypalWebhookhandlerModuleFrontController extends PaypalAbstarctModuleFron
                     header($_SERVER['SERVER_PROTOCOL'] . ' 422 Unprocessable Content', true, 422);
                 }
             } else {
-                $paypalOrder = $this->initPaypalOrder($this->getRequestData());
+                $paypalOrder = $this->getPaypalOrder();
 
                 ProcessLoggerHandler::openLogger();
                 ProcessLoggerHandler::logError(
@@ -108,7 +134,7 @@ class PaypalWebhookhandlerModuleFrontController extends PaypalAbstarctModuleFron
         } catch (Throwable $exception) {
             $message = 'Error code: ' . $exception->getCode() . '.';
             $message .= 'Short message: ' . $exception->getMessage() . '.';
-            $paypalOrder = $this->initPaypalOrder($this->getRequestData());
+            $paypalOrder = $this->getPaypalOrder();
 
             ProcessLoggerHandler::openLogger();
             ProcessLoggerHandler::logError(
@@ -189,28 +215,72 @@ class PaypalWebhookhandlerModuleFrontController extends PaypalAbstarctModuleFron
     {
         $event = new WebhookEvent();
         $event->fromArray($requestData);
-        /* @phpstan-ignore-next-line */
-        if (false == empty($event->getResource()->supplementary_data->related_ids->order_id)) {
-            $paymentId = $event->getResource()->supplementary_data->related_ids->order_id;
+        $paypalOrder = $this->webhookEventHandler->findPaypalOrder($event);
 
-            return $this->module->getPaypalOrderService()->getPaypalOrderByPaymentId($paymentId);
-        }
-
-        return new PaypalOrder();
+        return $paypalOrder instanceof PaypalOrder ? $paypalOrder : new PaypalOrder();
     }
 
+    /**
+     * @return PaypalOrder
+     */
+    protected function getPaypalOrder()
+    {
+        if ($this->paypalOrder === null) {
+            $this->paypalOrder = $this->initPaypalOrder($this->getRequestData());
+        }
+
+        return $this->paypalOrder;
+    }
+
+    /**
+     * Switches to the shop of the order and loads the payment method the order was created with,
+     * so the event is verified with the credentials of the PayPal account that sent it.
+     */
     protected function setShopContext()
     {
-        $event = new WebhookEvent();
-        $event->fromArray($this->getRequestData());
-        $cart = new Cart($event->getCartId());
+        $paypalOrder = $this->getPaypalOrder();
 
-        if (false === Validate::isLoadedObject($cart)) {
+        if (false === Validate::isLoadedObject($paypalOrder)) {
             return;
         }
 
-        $shop = new Shop($cart->id_shop);
-        $this->context->shop = $shop;
-        Shop::setContext(Shop::CONTEXT_SHOP, $shop->id);
+        $idShop = $this->getPaypalOrderShopId($paypalOrder);
+
+        if ($idShop) {
+            $shop = new Shop($idShop);
+            $this->context->shop = $shop;
+            Shop::setContext(Shop::CONTEXT_SHOP, $shop->id);
+        }
+
+        try {
+            $this->method = AbstractMethodPaypal::load(empty($paypalOrder->method) ? null : $paypalOrder->method);
+        } catch (Exception $e) {
+            // e.g. orders of the former Braintree integration
+            $this->method = AbstractMethodPaypal::load();
+        }
+
+        $this->method->setSandbox((bool) $paypalOrder->sandbox);
+    }
+
+    /**
+     * @param PaypalOrder $paypalOrder
+     *
+     * @return int
+     */
+    protected function getPaypalOrderShopId(PaypalOrder $paypalOrder)
+    {
+        $order = new Order((int) $paypalOrder->id_order);
+
+        if (Validate::isLoadedObject($order)) {
+            return (int) $order->id_shop;
+        }
+
+        $cart = new Cart((int) $paypalOrder->id_cart);
+
+        if (Validate::isLoadedObject($cart)) {
+            return (int) $cart->id_shop;
+        }
+
+        return 0;
     }
 }
