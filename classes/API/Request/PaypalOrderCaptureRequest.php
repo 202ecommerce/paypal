@@ -96,6 +96,9 @@ class PaypalOrderCaptureRequest extends RequestAbstract
 
             if (!empty($resultDecoded->details[0]->description)) {
                 $error->setMessage($resultDecoded->details[0]->description);
+            } elseif (!empty($resultDecoded->errorMessage)) {
+                // cURL transport error (e.g. timeout), see HttpClient::makeCall()
+                $error->setMessage($resultDecoded->errorMessage);
             }
             if (!empty($resultDecoded->details[0]->issue)) {
                 if ($resultDecoded->details[0]->issue === \PayPal::PAYPAL_ISSUE_PAYER_ACTION_REQUIRED) {
